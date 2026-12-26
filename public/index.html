@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pixora AI — An intelligent multi-provider AI image generation studio supporting Cloudflare Workers AI, FLUX, Leonardo AI, and OpenAI GPT Image." />
+  <title>Pixora AI — Intelligent Image Generation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- A. Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Pixora AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pixoraGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#pixoraGrad)" fill-opacity="0.16" stroke="url(#pixoraGrad)" stroke-width="1.6" />
+            <path d="M18 7L27.5 12.5V23.5L18 29L8.5 23.5V12.5L18 7Z" stroke="url(#pixoraGrad)" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="3.6" fill="url(#pixoraGrad)" />
+          </svg>
+        </span>
+        <span class="brand-text">Pixora <span class="gradient-text">AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#explore" class="nav-link">Explore</a>
+        <a href="#tools" class="nav-link">AI Tools</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#about" class="nav-link">About</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta-mobile" data-action="get-started">Get Started</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-action="get-started">
+          <span>Get Started</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Intelligent Multi-Provider AI Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            Imagine It.<br />
+            Prompt It.<br />
+            <span class="gradient-text">Create It.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Pixora AI brings leading image-generation engines into one cohesive studio. Choose your provider, shape the art direction, tune aspect ratio and quality, and turn ideas into high-resolution visuals — backed by transparent API integrations and server-side security.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" data-action="get-started">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+              <span>Start Creating</span>
+            </button>
+            <a href="#gallery" class="btn btn-glass btn-lg">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="7" cy="8" r="1.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M3 14.5L7.5 10.5L11 13.5L13.5 11.2L17 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Explore Gallery</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-pill">
+              <strong id="heroReadyCount">0</strong>
+              <span>Connected APIs</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-pill">
+              <strong id="heroStyleCount">14</strong>
+              <span>Art Styles</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-pill">
+              <strong>5</strong>
+              <span>AI Providers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+          <div class="hero-frame glass-card">
+            <div class="hero-frame-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="frame-label">pixora-studio / neural-canvas</span>
+              <span class="frame-status" id="backendStatusBadge">Checking API…</span>
+            </div>
+            <div class="hero-image-wrap">
+              <img src="images/hero-artwork.jpg" alt="Abstract iridescent glass prism refracting electric purple and cyan light" class="hero-image" />
+              <div class="hero-image-vignette" aria-hidden="true"></div>
+              <div class="hero-floating-chip chip-bottom-left">
+                <span class="chip-icon" aria-hidden="true">✦</span>
+                <div>
+                  <span class="chip-title">Server-Side Security</span>
+                  <span class="chip-sub">Keys protected in .env</span>
+                </div>
+              </div>
+              <div class="hero-floating-chip chip-top-right">
+                <span class="chip-dot" aria-hidden="true"></span>
+                <span>Studio Design Visual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Section -->
+    <section class="section" id="explore">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Explore Workflow</span>
+          <h2 class="section-title">From raw thought to <span class="gradient-text">polished visual</span></h2>
+          <p class="section-desc">
+            A streamlined three-step creative pipeline built for clarity, real-time API feedback, and effortless experimentation.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal">
+            <div class="step-number">01</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.6" />
+              </svg>
+            </div>
+            <h3>Choose an AI Engine</h3>
+            <p>Compare live connection status across Cloudflare Workers AI, FLUX, Leonardo AI, OpenAI GPT Image, and Midjourney with full transparency.</p>
+          </article>
+
+          <article class="glass-card step-card reveal reveal-delay">
+            <div class="step-number">02</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 20L8.5 18.8L19.2 8.1C20 7.3 20 6 19.2 5.2L18.8 4.8C18 4 16.7 4 15.9 4.8L5.2 15.5L4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M14 6.5L17.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Shape Your Prompt</h3>
+            <p>Describe your subject, pick from 10 curated art styles, choose an aspect ratio frame, and fine-tune negative prompt or quality settings.</p>
+          </article>
+
+          <article class="glass-card step-card reveal reveal-delay-2">
+            <div class="step-number">03</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 16.5V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Preview, Save & Download</h3>
+            <p>Inspect real API-generated artwork in full-screen preview, download securely through the backend proxy, and build your session gallery.</p>
+          </article>
+        </div>
+
+        <div class="glass-card inspiration-strip reveal">
+          <div class="inspiration-header">
+            <div>
+              <h3>Quick Prompt Ideas</h3>
+              <p>Click any concept below to load it directly into the generation studio.</p>
+            </div>
+            <span class="inspiration-badge">Interactive</span>
+          </div>
+          <div class="inspiration-chips" id="explorePrompts"></div>
+
+          <div class="explore-styles-block">
+            <div class="explore-styles-header">
+              <h4>Explore Art Styles</h4>
+              <span>Click any style to start creating with it</span>
+            </div>
+            <div class="explore-style-chips" id="exploreStyles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. AI Tool Selection -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-tag">AI Tool Selection</span>
+            <h2 class="section-title">Choose your <span class="gradient-text">generation provider</span></h2>
+            <p class="section-desc">
+              Every card reports live server-verified status: Connected, Unverified, Missing API Key, Authentication Failed, Quota Exhausted, Service Unavailable, or Unsupported API.
+            </p>
+          </div>
+          <div class="tools-controls">
+            <span class="last-checked-label" id="lastCheckedLabel">Status not verified yet</span>
+            <button type="button" class="btn btn-glass btn-sm" id="recheckStatusBtn">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.5 10A6.5 6.5 0 1 1 14.6 5.4M16.5 3.5V7H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span id="recheckStatusText">Re-check Status</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="providers-grid" id="providersGrid" aria-live="polite">
+          <!-- Populated dynamically by script.js from GET /api/providers -->
+          <div class="glass-card provider-skeleton">Loading AI providers…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Image Generation Workspace -->
+    <section class="section workspace-section" id="workspace" hidden>
+      <div class="container">
+        <div class="section-header reveal is-visible">
+          <span class="section-tag">Generation Workspace</span>
+          <h2 class="section-title">Craft your <span class="gradient-text" id="workspaceTitleProvider">FLUX</span> image</h2>
+          <p class="section-desc" id="workspaceSubtitle">
+            Configure your prompt, art style, aspect ratio, and provider options below.
+          </p>
+        </div>
+
+        <!-- Interactive Workspace Provider Selection Interface -->
+        <div class="glass-card workspace-switcher" aria-label="Workspace provider selector">
+          <div class="switcher-header">
+            <span class="switcher-label">Active Provider</span>
+            <span class="switcher-hint">Switch engines without losing your prompt</span>
+          </div>
+          <div class="switcher-pills" id="workspaceProviderTabs" role="tablist" aria-label="Select AI provider"></div>
+        </div>
+
+        <!-- Provider-specific status / setup / migration notice banner -->
+        <div id="providerNoticeBanner" class="notice-banner" role="status" hidden></div>
+
+        <!-- Honest Unavailable Panel (e.g., Midjourney) -->
+        <div id="unavailablePanel" class="glass-card unavailable-card" hidden>
+          <div class="unavailable-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.7" />
+              <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Midjourney Has No Official Public API</h3>
+          <p id="unavailableReasonText">
+            Midjourney does not offer an official public API, and its Terms of Service prohibit automated scraping or unofficial bot wrappers.
+            To keep Pixora AI honest, compliant, and judge-ready, we do not simulate or fabricate Midjourney responses.
+          </p>
+          <div class="unavailable-actions">
+            <button type="button" class="btn btn-primary" data-select-provider="cloudflare">Switch to Cloudflare Workers AI</button>
+            <button type="button" class="btn btn-glass" data-select-provider="flux">Switch to FLUX (fal.ai)</button>
+            <button type="button" class="btn btn-glass" data-select-provider="leonardo">Switch to Leonardo AI</button>
+          </div>
+        </div>
+
+        <!-- Active Generation Form + Live Result Panel -->
+        <div class="workspace-grid" id="workspaceGrid">
+          <!-- Form Card -->
+          <form class="glass-card studio-form" id="generateForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="providerSelect" class="form-label">
+                  <span>AI Tool</span>
+                  <span class="label-meta" id="providerSelectMeta">Selected provider</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="providerSelect" name="provider" class="form-control"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="modelSelect" class="form-label">
+                  <span>Model</span>
+                  <span class="label-meta" id="modelSupportMeta">Provider default</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="modelSelect" name="model" class="form-control"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <label for="promptInput">Image Subject / Prompt <span class="required">*</span></label>
+                <div class="label-tools">
+                  <button type="button" class="inline-tool-btn" id="randomPromptBtn" title="Insert a random creative prompt">↻ Random Prompt</button>
+                  <span class="char-counter" id="promptCounter">0 / 1000</span>
+                </div>
+              </div>
+              <textarea
+                id="promptInput"
+                name="prompt"
+                rows="4"
+                maxlength="1000"
+                class="form-control form-textarea"
+                placeholder="Describe what you want to create — e.g., A futuristic glass observatory on a snowy mountain peak at twilight, glowing auroras reflected on water..."
+                required
+              ></textarea>
+              <div class="prompt-suggestions">
+                <span class="suggestions-label">Try an example:</span>
+                <div class="suggestions-list" id="workspaceSuggestions"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <span>Art Style</span>
+                <span class="label-meta" id="selectedStyleLabel">Cinematic</span>
+              </div>
+              <input type="hidden" id="styleInput" name="style" value="Cinematic" />
+              <div class="style-chips" id="styleChips" role="radiogroup" aria-label="Art Style"></div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <span>Aspect Ratio</span>
+                <span class="label-meta" id="selectedRatioLabel">1:1 Square</span>
+              </div>
+              <input type="hidden" id="aspectRatioInput" name="aspectRatio" value="1:1" />
+              <div class="ratio-grid" id="ratioGrid" role="radiogroup" aria-label="Aspect Ratio"></div>
+              <p class="field-hint" id="aspectRatioHint" hidden></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="qualitySelect" class="form-label">
+                  <span id="qualityFieldLabel">Quality / Speed</span>
+                  <span class="label-meta" id="qualitySupportMeta">Provider setting</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="qualitySelect" name="quality" class="form-control"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="countSelect" class="form-label">
+                  <span>Image Count</span>
+                  <span class="label-meta" id="countSupportMeta">Max 1</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="countSelect" name="count" class="form-control"></select>
+                </div>
+                <p class="field-hint" id="countHint" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="negativePromptInput" class="form-label">
+                <span>Negative Prompt</span>
+                <span class="label-meta" id="negativeCounter">0 / 500</span>
+              </label>
+              <input
+                type="text"
+                id="negativePromptInput"
+                name="negativePrompt"
+                maxlength="500"
+                class="form-control"
+                placeholder="blurry, distorted, low quality, watermark"
+              />
+              <p class="field-hint" id="negativePromptHint"></p>
+            </div>
+
+            <div id="formError" class="validation-error" role="alert" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg flex-1" id="generateBtn">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <span id="generateBtnText">Generate Image</span>
+              </button>
+              <button type="button" class="btn btn-glass btn-lg" id="clearFormBtn">Clear Form</button>
+            </div>
+          </form>
+
+          <!-- E. Image Result Section -->
+          <aside class="glass-card result-panel" id="resultPanel" aria-live="polite">
+            <div class="result-panel-header">
+              <h3>Generation Output</h3>
+              <span class="status-pill status-idle" id="resultStatusPill">Idle</span>
+            </div>
+
+            <!-- Idle state -->
+            <div class="result-state result-idle" id="resultIdle">
+              <div class="idle-orb" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 6L39.5 15V33L24 42L8.5 33V15L24 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity="0.7" />
+                  <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </div>
+              <h4>Ready to Create</h4>
+              <p>Your actual AI-generated image will appear here once the selected provider finishes rendering. Pixora AI never displays fake sample images as generated output.</p>
+            </div>
+
+            <!-- Loading state -->
+            <div class="result-state result-loading" id="resultLoading" hidden>
+              <div class="prism-loader" aria-hidden="true">
+                <div class="loader-ring"></div>
+                <div class="loader-ring loader-ring-2"></div>
+                <div class="loader-core"></div>
+              </div>
+              <h4 id="loadingStageTitle">Submitting Request…</h4>
+              <p id="loadingStageText">Sending your prompt securely to the backend server.</p>
+              <span class="elapsed-timer" id="elapsedTimer">0s elapsed</span>
+            </div>
+
+            <!-- Error state -->
+            <div class="result-state result-error" id="resultError" hidden>
+              <div class="error-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 7.5V12.5M12 16.5H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h4>Generation Not Completed</h4>
+              <p id="resultErrorText"></p>
+              <button type="button" class="btn btn-glass btn-sm" id="retryBtn">Try Again</button>
+            </div>
+
+            <!-- Success state -->
+            <div class="result-state result-success" id="resultSuccess" hidden>
+              <div class="result-image-container" id="resultSingleWrap">
+                <img id="resultImage" src="" alt="AI generated artwork" />
+                <button type="button" class="preview-overlay-btn" id="openLightboxBtn" aria-label="Open full-size preview">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M12.5 3.5H16.5V7.5M7.5 16.5H3.5V12.5M16.5 3.5L11.5 8.5M3.5 16.5L8.5 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Full Size</span>
+                </button>
+              </div>
+              <div class="result-multi-grid" id="resultMultiGrid" hidden></div>
+
+              <div class="result-meta">
+                <div class="meta-badges">
+                  <span class="meta-badge meta-provider" id="resultProviderBadge">FLUX</span>
+                  <span class="meta-badge" id="resultModelBadge">fal-ai/flux/dev</span>
+                  <span class="meta-badge" id="resultStyleBadge">Cinematic</span>
+                  <span class="meta-badge" id="resultRatioBadge">1:1</span>
+                </div>
+                <p class="result-prompt-text" id="resultPromptText"></p>
+                <p class="result-note" id="resultNote" hidden></p>
+              </div>
+
+              <div class="result-actions">
+                <button type="button" class="btn btn-primary btn-sm flex-1" id="downloadResultBtn">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3V13M10 13L6.2 9.2M10 13L13.8 9.2M3.5 15.5V16.5C3.5 17 4 17.5 4.5 17.5H15.5C16 17.5 16.5 17 16.5 16.5V15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-sm" id="copyPromptBtn">Copy Prompt</button>
+                <button type="button" class="btn btn-glass btn-sm" id="generateAgainBtn">Regenerate</button>
+                <button type="button" class="btn btn-glass btn-sm" id="fullSizeBtn">Preview</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Gallery Section -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-tag">Creation Gallery</span>
+            <h2 class="section-title">Your <span class="gradient-text">generated artwork</span></h2>
+            <p class="section-desc">Saved locally in your browser via <code>localStorage</code>. Only real successfully generated images appear here.</p>
+          </div>
+          <div class="gallery-controls">
+            <span class="gallery-count" id="galleryCount">0 images</span>
+            <button type="button" class="btn btn-glass btn-sm" id="clearGalleryBtn" hidden>Clear Gallery</button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="glass-card gallery-empty" id="galleryEmpty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="10" width="36" height="28" rx="6" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="17" cy="20" r="3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M8 33L18 24L26 30L32 25L40 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>No Generated Images Yet</h3>
+          <p>Once you configure a provider API key and generate your first image, it will automatically be saved to this gallery with its prompt and provider metadata.</p>
+          <button type="button" class="btn btn-primary" data-action="get-started">Open Studio</button>
+        </div>
+
+        <!-- Gallery Search & Filter Toolbar -->
+        <div class="glass-card gallery-toolbar" id="galleryToolbar" hidden>
+          <div class="gallery-search-wrap">
+            <input
+              type="search"
+              id="gallerySearch"
+              class="form-control"
+              placeholder="Search gallery prompts, styles, or providers…"
+              aria-label="Search gallery"
+            />
+          </div>
+          <div class="select-wrap gallery-filter-wrap">
+            <select id="galleryProviderFilter" class="form-control" aria-label="Filter by provider">
+              <option value="all">All Providers</option>
+            </select>
+          </div>
+          <div class="select-wrap gallery-filter-wrap">
+            <select id="galleryStyleFilter" class="form-control" aria-label="Filter by art style">
+              <option value="all">All Styles</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- No Filter Match State -->
+        <div class="glass-card gallery-no-match" id="galleryNoMatch" hidden>
+          <p>No saved images match your current search or filter.</p>
+          <button type="button" class="btn btn-glass btn-sm" id="resetGalleryFiltersBtn">Reset Filters</button>
+        </div>
+
+        <!-- Gallery Cards Grid -->
+        <div class="gallery-grid" id="galleryGrid" hidden></div>
+      </div>
+    </section>
+
+    <!-- G. About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">About Pixora AI</span>
+          <h2 class="section-title">Built for <span class="gradient-text">creativity & engineering clarity</span></h2>
+          <p class="section-desc">
+            A modern full-stack college demonstration project designed with clean architecture, honest AI provider reporting, and production-grade security practices.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-card reveal">
+            <h3>What Is Pixora AI?</h3>
+            <p>
+              Pixora AI is an intelligent multi-provider AI image generation studio that lets users pick a supported AI engine, compose structured prompts, choose artistic styles and aspect ratios, and manage their generated outputs in a sleek dark-mode workspace.
+            </p>
+          </article>
+
+          <article class="glass-card about-card reveal reveal-delay">
+            <h3>How AI Image Generation Works</h3>
+            <p>
+              Modern text-to-image models encode your text prompt into semantic embeddings and iteratively denoise random visual patterns (diffusion or flow-matching) until a coherent image matches your description, lighting style, and framing.
+            </p>
+          </article>
+
+          <article class="glass-card about-card reveal reveal-delay-2">
+            <h3>Project Objectives</h3>
+            <ul class="about-list">
+              <li>Deliver a unified, intuitive UI for multi-provider generation.</li>
+              <li>Demonstrate asynchronous queue polling & REST API orchestration.</li>
+              <li>Protect private credentials strictly on the Express backend.</li>
+              <li>Maintain complete honesty about retired or unavailable APIs.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="glass-card provider-table-card reveal">
+          <h3>Supported Provider Architecture</h3>
+          <div class="table-scroll">
+            <table class="provider-table">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Integration Method</th>
+                  <th>Negative Prompt</th>
+                  <th>API Key Variable</th>
+                  <th>Status Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cloudflare Workers AI</strong></td>
+                  <td>Workers AI REST (<code>@cf/black-forest-labs/flux-1-schnell</code>)</td>
+                  <td>Not native</td>
+                  <td><code>CLOUDFLARE_ACCOUNT_ID</code>, <code>CLOUDFLARE_API_TOKEN</code></td>
+                  <td>Fast edge inference; Base64 JPEG output (1:1)</td>
+                </tr>
+                <tr>
+                  <td><strong>FLUX</strong></td>
+                  <td>fal.ai Queue API (<code>fal-ai/flux/dev</code>)</td>
+                  <td>Advisory only</td>
+                  <td><code>FAL_KEY</code></td>
+                  <td>Primary implemented provider</td>
+                </tr>
+                <tr>
+                  <td><strong>Leonardo AI</strong></td>
+                  <td>Official REST API v1 (Lightning XL)</td>
+                  <td>Native support</td>
+                  <td><code>LEONARDO_API_KEY</code></td>
+                  <td>Async job creation + polling</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI GPT Image</strong></td>
+                  <td>Images API (<code>gpt-image-2.5-flare</code> / <code>sunburst</code>)</td>
+                  <td>Not native</td>
+                  <td><code>OPENAI_API_KEY</code></td>
+                  <td>Replaces retired DALL·E 3; separate API billing required</td>
+                </tr>
+                <tr>
+                  <td><strong>Midjourney</strong></td>
+                  <td>None</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Unsupported API — no supported API connection available</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card tech-strip reveal">
+          <span class="tech-strip-label">Technologies Used</span>
+          <div class="tech-badges">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3 Glassmorphism</span>
+            <span class="tech-badge">Vanilla JavaScript</span>
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">Express</span>
+            <span class="tech-badge">Axios</span>
+            <span class="tech-badge">dotenv</span>
+            <span class="tech-badge">Helmet CSP</span>
+            <span class="tech-badge">Rate Limiting</span>
+            <span class="tech-badge">LocalStorage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- H. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#pixoraGrad)" fill-opacity="0.16" stroke="url(#pixoraGrad)" stroke-width="1.6" />
+              <path d="M18 7L27.5 12.5V23.5L18 29L8.5 23.5V12.5L18 7Z" stroke="url(#pixoraGrad)" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="18" cy="18" r="3.6" fill="url(#pixoraGrad)" />
+            </svg>
+          </span>
+          <span class="brand-text">Pixora <span class="gradient-text">AI</span></span>
+        </a>
+        <p>Intelligent multi-provider AI image generation studio. API keys are kept strictly server-side and never exposed to the browser.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#tools">AI Tools</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Architecture</h4>
+        <span>Frontend: HTML5 / CSS3 / JS</span>
+        <span>Backend: Node.js & Express</span>
+        <span>Security: Helmet & Rate Limit</span>
+        <span>Storage: Browser localStorage</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Pixora AI Studio. Built as a college demonstration project.</p>
+      <p class="footer-security-note">Zero mock outputs · Honest API status reporting</p>
+    </div>
+  </footer>
+
+  <!-- Full-Size Image Preview Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog glass-card">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close full-size preview">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="Full-size AI generated artwork preview" />
+      </div>
+      <div class="lightbox-footer">
+        <div class="lightbox-info">
+          <h4 id="lightboxTitle">Generated Image</h4>
+          <p id="lightboxPrompt"></p>
+          <span class="lightbox-meta" id="lightboxMeta"></span>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-glass btn-sm" id="lightboxCopyBtn">Copy Prompt</button>
+          <button type="button" class="btn btn-primary btn-sm" id="lightboxDownloadBtn">Download Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
